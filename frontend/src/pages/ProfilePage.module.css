@@ -1,0 +1,92 @@
+.layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.card,
+.orders,
+.order {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.card {
+  padding: 24px;
+}
+
+.card h2,
+.orders h2,
+.order h3 {
+  margin: 0;
+}
+
+.card p {
+  margin: 8px 0 22px;
+  color: var(--muted);
+}
+
+.card a,
+.card button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 800;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  margin-top: 10px;
+}
+
+.orders {
+  padding: 24px;
+}
+
+.orderList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.order {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 16px;
+}
+
+.order p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.order strong {
+  font-size: 22px;
+}
+
+.order ul {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+}
+
+.emptyOrders {
+  margin: 18px 0 0;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

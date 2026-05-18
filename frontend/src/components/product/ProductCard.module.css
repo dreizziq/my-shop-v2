@@ -1,0 +1,194 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition:
+    transform 0.38s ease,
+    box-shadow 0.38s ease,
+    border-color 0.38s ease;
+  animation: cardIn 0.45s ease both;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: #cbd5e1;
+  box-shadow: var(--shadow);
+}
+
+.imageLink {
+  position: relative;
+  display: block;
+  background: var(--surface-strong);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.imageLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, transparent 52%, rgba(15, 23, 42, 0.44)),
+    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+  opacity: 0;
+  transform: translateX(-30%);
+  transition:
+    opacity 0.45s ease,
+    transform 0.8s ease;
+}
+
+.imageLink img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.01);
+  transition: transform 0.75s ease;
+}
+
+.card:hover .imageLink img {
+  transform: scale(1.08);
+}
+
+.card:hover .imageLink::after {
+  opacity: 1;
+  transform: translateX(30%);
+}
+
+.photoLabel {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 1;
+  max-width: calc(100% - 24px);
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.2;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+}
+
+.favorite {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+  transition:
+    color 0.35s ease,
+    transform 0.35s ease,
+    background-color 0.35s ease;
+}
+
+.favorite:hover {
+  transform: scale(1.08);
+  color: #dc2626;
+}
+
+.favoriteActive {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+:root[data-theme='dark'] .favoriteActive {
+  background: rgba(220, 38, 38, 0.24);
+  color: #fca5a5;
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px;
+}
+
+.category {
+  margin: 0 0 6px;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.body h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 19px;
+  line-height: 1.25;
+}
+
+.description {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.meta,
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.price {
+  color: var(--text);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.rating {
+  color: #b45309;
+  font-weight: 800;
+}
+
+.more {
+  color: var(--primary);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.more:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 767px) {
+  .actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .more {
+    text-align: center;
+  }
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

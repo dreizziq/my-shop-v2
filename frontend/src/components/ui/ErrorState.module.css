@@ -1,0 +1,18 @@
+.error {
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  border-radius: 8px;
+  color: #9f1239;
+  margin: 40px auto;
+  max-width: 680px;
+  padding: 24px;
+  text-align: left;
+}
+
+.error h2 {
+  margin: 0 0 8px;
+}
+
+.error p {
+  margin: 0;
+}
